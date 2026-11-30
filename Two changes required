@@ -1,0 +1,21 @@
+Feature 1: Privacy-safe "crush nudges" (anonymous reminders and activation)
+
+What it is: If you add a crush who isn't on Coy yet, Coy sends them a generic, anonymous prompt like "Someone has added you on Coy. Join to find out if it's mutual." It reveals nothing about who added them. The prompt goes out through the invite link, with gentle follow-ups: for example, one reminder after 3 days and another after 10, with a cap so it never feels like spam. If the crush joins and also adds you, the match fires instantly.
+
+Why it's required:
+
+Coy's value only exists when both people are on the app. Adding a crush who hasn't joined is the most common dead-end, and a user who waits with no feedback will churn.
+Right now the user has to share the invite link themselves. That is socially awkward, because sharing it with the crush hints at who you like and undermines the "nobody ever knows" promise.
+A nudge that reveals nothing keeps the privacy promise intact and turns the invite step from a manual chore into a built-in growth loop.
+Feature 2: Match-time "Ice-breaker" and a time-limited chat
+
+What it is: When a mutual match happens, Coy shows the celebration screen and offers two or three light conversation starters, such as a shared interest or a "who texts first?" coin flip. It then opens a simple in-app chat, or a handoff to WhatsApp/Instagram, that expires after 48 hours unless both people reply.
+
+Why it's required:
+
+A match is the entire payoff of the product. If the experience ends at "It's a match," users are left unsure what to do next, and many matches will never turn into a conversation.
+The people using Coy are, by definition, shy about making the first move. An ice-breaker removes the new awkwardness that appears right after the match.
+The expiry creates urgency and prevents dead matches from piling up. A higher match-to-conversation rate is the metric that proves Coy actually works.
+How this connects to the extra-slots screen
+
+When you look at the paid extra-slots screen, think about whether a user is being asked to pay before they've experienced a match. Both features above push users toward their first successful match, which makes paying for more slots feel more worthwhile. You could add one line on this to show you thought about monetization.
