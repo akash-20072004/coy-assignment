@@ -1,0 +1,13 @@
+import { NextResponse } from "next/server";
+import { readDb, profiles, publicProfile } from "@/lib/db";
+
+export const dynamic = "force-dynamic";
+
+export async function GET() {
+  const { matches } = readDb();
+  const list = matches.map(m => ({
+    ...publicProfile(profiles.find(p => p.id === m.profileId)),
+    matchedAt: m.matchedAt,
+  }));
+  return NextResponse.json({ matches: list });
+}
