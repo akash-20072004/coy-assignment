@@ -1,0 +1,8 @@
+data/seed.js            # 36 mock profiles
+data/db.json            # created on first run (swipes + matches)
+lib/db.js               # read/write helpers
+app/api/feed/route.js
+app/api/swipe/route.js
+app/api/matches/route.js
+app/page.js             # tab bar: Home (blank) | Discover
+components/Discover.js  # swipe deck, match modal, matches list
