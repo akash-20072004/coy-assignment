@@ -1,0 +1,22 @@
+"use client";
+import { useState } from "react";
+import Discover from "@/components/Discover";
+
+export default function App() {
+  const [tab, setTab] = useState("discover");
+  return (
+    <div style={{ maxWidth: 420, margin: "0 auto", height: "100dvh", display: "flex", flexDirection: "column" }}>
+      <main style={{ flex: 1, overflow: "hidden" }}>
+        {tab === "home" ? null : <Discover />}
+      </main>
+      <nav style={{ display: "flex", borderTop: "1px solid #ddd" }}>
+        {["home", "discover"].map(t => (
+          <button key={t} onClick={() => setTab(t)}
+            style={{ flex: 1, padding: 14, fontWeight: tab === t ? 700 : 400, background: "none", border: 0 }}>
+            {t === "home" ? "Home" : "Discover"}
+          </button>
+        ))}
+      </nav>
+    </div>
+  );
+}
