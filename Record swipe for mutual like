@@ -1,0 +1,22 @@
+import { NextResponse } from "next/server";
+import { readDb, writeDb, profiles, publicProfile } from "@/lib/db";
+
+export async function POST(req) {
+  const { profileId, action } = await req.json();
+  const profile = profiles.find(p => p.id === profileId);
+  if (!profile || !["like", "pass"].includes(action))
+    return NextResponse.json({ error: "Invalid swipe" }, { status: 400 });
+
+  const db = readDb();
+  if (db.swipes[profileId]) {                      // idempotent: no double swipes
+    return NextResponse.json({ match: false, alreadySwiped: true });
+  }
+  db.swipes[profileId] = action;
+
+  // Match only if BOTH sides liked
+  const match = action === "like" && profile.likedMe;
+  if (match) db.matches.push({ profileId, matchedAt: new Date().toISOString() });
+
+  writeDb(db);
+  return NextResponse.json({ match, profile: match ? publicProfile(profile) : undefined });
+}
