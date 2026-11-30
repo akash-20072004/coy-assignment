@@ -1,0 +1,3 @@
+npx create-next-app@latest coy-discover --js --app --no-tailwind --no-src-dir
+cd coy-discover && npm i framer-motion
+git init && git remote add origin <your-public-repo-url>
