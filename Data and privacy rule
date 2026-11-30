@@ -1,0 +1,15 @@
+const names = ["Aanya","Riya","Kabir","Meera","Arjun","Isha","Rohan","Diya","Vihaan","Sara","Aditi","Neil"];
+const cities = ["Delhi","Mumbai","Bangalore","Pune","Hyderabad","Chandigarh"];
+const interests = ["Music","Travel","Coding","Hiking","Cooking","Anime","Cricket","Photography","Books","Yoga","Gaming","Art"];
+const pick = (a, n) => [...a].sort(() => Math.random() - 0.5).slice(0, n);
+
+export const profiles = Array.from({ length: 36 }, (_, i) => ({
+  id: i + 1,
+  name: names[i % names.length],
+  age: 20 + (i % 10),
+  photo: `https://picsum.photos/seed/coy${i}/600/800`,
+  bio: "Coffee over small talk. Always up for a spontaneous plan.",
+  city: cities[i % cities.length],
+  interests: pick(interests, 3),
+  likedMe: i % 3 === 0,          // server-only: 12 profiles already like you
+}));
